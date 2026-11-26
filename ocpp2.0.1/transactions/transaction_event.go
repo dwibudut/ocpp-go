@@ -50,6 +50,16 @@ const (
 	TriggerReasonSignedDataReceived   TriggerReason = "SignedDataReceived"   // Signed data is received from the energy meter.
 	TriggerReasonResetCommand         TriggerReason = "ResetCommand"         // CSMS sent a Reset Charging Station command.
 
+	// Additional type for ocpp2.1
+	TriggerReasonCostLimitReached     TriggerReason = "CostLimitReached"
+	TriggerReasonLimitSet             TriggerReason = "LimitSet"
+	TriggerReasonOperationModeChanged TriggerReason = "OperationModeChanged"
+	TriggerReasonRunningCost          TriggerReason = "RunningCost"
+	TriggerReasonSoCLimitReached      TriggerReason = "SoCLimitReached"
+	TriggerReasonTariffChanged        TriggerReason = "TariffChanged"
+	TriggerReasonTariffNotAccepted    TriggerReason = "TariffNotAccepted"
+	TriggerReasonTxResumed            TriggerReason = "TxResumed"
+
 	ChargingStateCharging      ChargingState = "Charging"      // The contactor of the Connector is closed and energy is flowing to between EVSE and EV.
 	ChargingStateEVConnected   ChargingState = "EVConnected"   // There is a connection between EV and EVSE (wired or wireless).
 	ChargingStateSuspendedEV   ChargingState = "SuspendedEV"   // When the EV is connected to the EVSE and the EVSE is offering energy but the EV is not taking any energy.
@@ -97,6 +107,8 @@ func isValidTriggerReason(fl validator.FieldLevel) bool {
 		TriggerReasonUnlockCommand, TriggerReasonStopAuthorized, TriggerReasonEVDeparted,
 		TriggerReasonEVDetected, TriggerReasonRemoteStop, TriggerReasonRemoteStart,
 		TriggerReasonAbnormalCondition, TriggerReasonSignedDataReceived, TriggerReasonResetCommand:
+		return true
+	case TriggerReasonCostLimitReached, TriggerReasonLimitSet, TriggerReasonOperationModeChanged, TriggerReasonRunningCost, TriggerReasonSoCLimitReached, TriggerReasonTariffChanged, TriggerReasonTariffNotAccepted, TriggerReasonTxResumed:
 		return true
 	default:
 		return false
